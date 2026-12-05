@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 
 /** Every page is lazy loaded (one chunk per route). */
 export const routes: Routes = [
@@ -30,8 +31,9 @@ export const routes: Routes = [
     loadComponent: () => import('@features/articles/articles').then((m) => m.Articles),
   },
   {
+    // No dedicated page: old /contact links land on the home contact form.
     path: 'contact',
-    loadComponent: () => import('@features/contact/contact').then((m) => m.Contact),
+    redirectTo: () => inject(Router).createUrlTree(['/'], { fragment: 'contact-cta' }),
   },
   {
     path: '**',

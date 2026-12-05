@@ -10,14 +10,14 @@ describe('HeroSection', () => {
     TestBed.configureTestingModule({ imports: [HeroSection], providers: [provideRouter([])] });
   });
 
-  it('renders the name as the single h1, the CTA to /contact and the social buttons', async () => {
+  it('renders the name as the single h1, the CTA to the contact form and the social buttons', async () => {
     const fixture = TestBed.createComponent(HeroSection);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelectorAll('h1').length).toBe(1);
     expect(el.querySelector('h1')?.textContent).toContain('Serigne Khalifa Ababacar Sy Nguirane');
-    expect(el.querySelector('a[href="/contact"]')?.textContent).toContain('Contact me');
+    expect(el.querySelector('a[href="/#contact-cta"]')?.textContent).toContain('Contact me');
     expect(el.querySelectorAll('app-social-icon-button').length).toBe(2);
     expect(el.querySelector('img')?.getAttribute('alt')).not.toBe('TODO');
   });

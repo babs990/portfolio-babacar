@@ -58,12 +58,12 @@ src/
       home/                  home.ts + sections/{hero, skills-marquee, about-preview, services-preview,
                              selected-projects, gallery, contact-cta}-section
       about/                 about.ts (intro + reused home Gallery/ContactCta sections) + sections/{experience, awards}-section
-      contact/  articles/ (skeleton)  not-found/
+      articles/ (skeleton)  not-found/
       services/              services.ts: sections/{intro, method, example}-section + reused home ServicesPreview/ContactCta sections
       projects/              project-list/, project-detail/ (route `projects/:slug` = list + viewer open)
 ```
 
-Routes (all `loadComponent`, lazy): `''`, `about`, `services`, `projects`, `projects/:slug`, `articles`, `contact`, `**` (404).
+Routes (all `loadComponent`, lazy): `''`, `about`, `services`, `projects`, `projects/:slug`, `articles`, `**` (404). `contact` has no page: it redirects to `/#contact-cta`. Every "Contact me" button goes to the contact form (hero → `/#contact-cta`; the project viewer's button closes it and scrolls to the form of the page underneath, `ProjectViewer.goToContact()`). The router uses `onSameUrlNavigation: 'reload'` so clicking it twice scrolls again.
 
 Docs: `docs/emailjs-setup.md` (contact form setup, in French, for the site owner).
 

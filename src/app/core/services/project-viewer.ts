@@ -62,6 +62,18 @@ export class ProjectViewer {
     return origin + this.location.prepareExternalUrl(this.pathOf(project));
   }
 
+  /**
+   * "Contact me": closes the viewer and scrolls to the contact form (`#contact-cta`) of the
+   * page underneath (Home and Projects both have it). Replaces the `/projects/:slug` history
+   * entry so Back does not reopen the viewer. From a direct link, the page is `/projects`.
+   */
+  goToContact(): void {
+    const url = this.router.parseUrl(this.pushed ? this.router.url : '/projects');
+    url.fragment = 'contact-cta';
+    this.reset();
+    void this.router.navigateByUrl(url, { replaceUrl: true });
+  }
+
   private pathOf(project: Project): string {
     return `/projects/${project.slug}`;
   }
